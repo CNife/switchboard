@@ -304,6 +304,14 @@ html.lay-tiles .tn-pane:has(.switchboard) { --cp-corner:var(--tn-tile-r); }
 /* Retained sidebar panes must not reveal native navigation during a VM reload. */
 :root:has(.switchboard) { --vt-room:0px !important; --vt-w:0px !important; }
 :root:has(.switchboard) #sidebar, :root:has(.switchboard) #tabbar { display:none !important; pointer-events:none !important; }
+/* Windows/Linux client-side decorations use the tab bar as the title bar. With it hidden, Tern's
+   drag band keeps the window movable; panes start below it so nothing sits under the drag area. */
+html.csd:has(.switchboard) #tn-band {
+  display: block !important; position: fixed !important; top: 0 !important; left: 0 !important;
+  right: 0 !important; height: var(--tn-bar, 40px) !important; z-index: 30 !important;
+  -webkit-app-region: drag;
+}
+html.csd:has(.switchboard) :is(.tn-stage, .tp) { top: var(--tn-bar, 40px) !important; }
 .tn-pane:has(.switchboard) .sf-unfocused { opacity:1 !important; filter:none !important; }
 
 /* Canvas surfaces add their own gutter; the sidebar supplies its own inset. */
